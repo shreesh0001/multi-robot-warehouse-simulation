@@ -1,0 +1,103 @@
+#VRML_SIM R2025a utf8
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/geometries/protos/Extrusion.proto"
+# Robot-scale drive-in vending machine. Front faces local -y. Origin = floor centre of footprint.
+PROTO VendingMachine [
+  field SFVec3f    translation 0 0 0
+  field SFRotation rotation    0 0 1 0
+  field SFString   name        "vending_machine"
+  field SFString   controller  "shelf_controller"
+  field SFString   customData  ""
+  field SFColor    signColor   1 0 0
+  field SFColor    signGlow    0.3 0 0
+  field SFVec3f    hatchLeft   -0.115 0.05 0.98
+  field SFVec3f    hatchRight  0.115 0.05 0.98
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    controller IS controller
+    customData IS customData
+    supervisor TRUE
+    children [
+      Receiver { name "rfid_reader" channel 20 }
+      Emitter { name "shelf_reply" channel 21 range 1.2 }
+      Emitter { name "fleet_request" channel 1 }
+      Solid { translation -0.6375 0 0.5 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.11 0.14 roughness 0.45 metalness 0.4 } geometry Box { size 0.425 1.4 1 } } ] name "block_1" boundingObject Box { size 0.425 1.4 1 } }
+      Solid { translation 0.6375 0 0.5 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.11 0.14 roughness 0.45 metalness 0.4 } geometry Box { size 0.425 1.4 1 } } ] name "block_2" boundingObject Box { size 0.425 1.4 1 } }
+      Solid { translation 0 0.65 0.5 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Box { size 1.7 0.1 1 } } ] name "back_wall_3" boundingObject Box { size 1.7 0.1 1 } }
+      Solid { translation -0.41 -0.05 0.49 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Box { size 0.03 1.3 0.98 } } ] name "liner_4" }
+      Solid { translation 0.41 -0.05 0.49 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Box { size 0.03 1.3 0.98 } } ] name "liner_5" }
+      Solid { translation 0 -0.435 1.05 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.11 0.14 roughness 0.45 metalness 0.4 } geometry Box { size 1.7 0.53 0.1 } } ] name "ceil_front_6" boundingObject Box { size 1.7 0.53 0.1 } }
+      Solid { translation 0 0.485 1.05 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.11 0.14 roughness 0.45 metalness 0.4 } geometry Box { size 1.7 0.43 0.1 } } ] name "ceil_back_7" boundingObject Box { size 1.7 0.43 0.1 } }
+      Solid { translation -0.535 0.05 1.05 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.11 0.14 roughness 0.45 metalness 0.4 } geometry Box { size 0.63 0.44 0.1 } } ] name "ceil_side_8" boundingObject Box { size 0.63 0.44 0.1 } }
+      Solid { translation 0.535 0.05 1.05 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.11 0.14 roughness 0.45 metalness 0.4 } geometry Box { size 0.63 0.44 0.1 } } ] name "ceil_side_9" boundingObject Box { size 0.63 0.44 0.1 } }
+      Solid { translation IS hatchLeft children [ Shape { appearance PBRAppearance { baseColor 0.12 0.13 0.16 roughness 0.35 metalness 0.6 } geometry Box { size 0.23 0.46 0.04 } } ] name "hatch_10" boundingObject Box { size 0.23 0.46 0.04 } }
+      Solid { translation IS hatchRight children [ Shape { appearance PBRAppearance { baseColor 0.12 0.13 0.16 roughness 0.35 metalness 0.6 } geometry Box { size 0.23 0.46 0.04 } } ] name "hatch_11" boundingObject Box { size 0.23 0.46 0.04 } }
+      Solid { children [ Shape { appearance PBRAppearance { baseColor 0.16 0.16 0.19 roughness 0.4 metalness 0.5 } geometry Extrusion { crossSection [ -0.85 0,-0.425 0,-0.425 0.72,-0.354167 0.787293,-0.283333 0.85,-0.2125 0.903848,-0.141667 0.945167,-0.0708333 0.971141,0 0.98,0.0708333 0.971141,0.141667 0.945167,0.2125 0.903848,0.283333 0.85,0.354167 0.787293,0.425 0.72,0.425 0,0.85 0,0.85 1.12,-0.85 1.12,-0.85 0 ] spine [ 0 -0.70 0, 0 -0.55 0 ] creaseAngle 0.5 } } ] name "mouth_facade" }
+      Solid { translation -0.62 -0.715 0.40 children [ Shape { appearance PBRAppearance { baseColor 0 0 0 roughness 1 metalness 0 emissiveColor IS signGlow } geometry Box { size 0.34 0.02 0.62 } } ] name "id_panel_-1" }
+      Solid { translation 0.62 -0.715 0.40 children [ Shape { appearance PBRAppearance { baseColor 0 0 0 roughness 1 metalness 0 emissiveColor IS signGlow } geometry Box { size 0.34 0.02 0.62 } } ] name "id_panel_1" }
+      LED { translation 0 -0.72 1.07 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.1 0.1 emissiveColor 0 0 0 } geometry Box { size 0.5 0.03 0.04 } } ] name "status_lamp" color [ 1 0 0, 0 1 0, 1 0.6 0, 0 0.5 1 ] gradual FALSE }
+      Solid { translation 0 0 1.93 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.11 0.14 roughness 0.45 metalness 0.4 } geometry Box { size 1.7 1.4 0.06 } } ] name "top_cap_12" }
+      Solid { translation 0 0 1.86 children [ Shape { appearance PBRAppearance { baseColor 0.5 0.5 0.5 roughness 0.4 metalness 0.2 } geometry Box { size 1.72 1.42 0.05 } } ] name "accent_band_13" }
+      Solid { translation -0.83 0 1.5 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.11 0.14 roughness 0.45 metalness 0.4 } geometry Box { size 0.04 1.4 0.8 } } ] name "side_panel_14" }
+      Solid { translation 0.83 0 1.5 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.11 0.14 roughness 0.45 metalness 0.4 } geometry Box { size 0.04 1.4 0.8 } } ] name "side_panel_15" }
+      Solid { translation 0 0.68 1.5 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.11 0.14 roughness 0.45 metalness 0.4 } geometry Box { size 1.7 0.04 0.8 } } ] name "back_panel_16" }
+      Solid { translation 0 -0.69 1.5 children [ Shape { appearance PBRAppearance { baseColor 0.7 0.85 0.95 roughness 0.05 metalness 0 transparency 0.82 } geometry Box { size 1.62 0.02 0.76 } } ] name "glass_17" }
+      Solid { translation 0 -0.7 1.9 children [ Shape { appearance PBRAppearance { baseColor 0.12 0.13 0.16 roughness 0.35 metalness 0.6 } geometry Box { size 1.7 0.05 0.05 } } ] name "glass_frame_t_18" }
+      Solid { translation 0 -0.7 1.1 children [ Shape { appearance PBRAppearance { baseColor 0.12 0.13 0.16 roughness 0.35 metalness 0.6 } geometry Box { size 1.7 0.05 0.05 } } ] name "glass_frame_b_19" }
+      Solid { translation 0 -0.35 1.5 children [ Shape { appearance PBRAppearance { baseColor 0.7 0.7 0.75 roughness 0.2 metalness 0.5 transparency 0.6 } geometry Box { size 1.5 0.5 0.02 } } ] name "tier_20" }
+      Solid { translation -0.6 -0.45 1.62 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.2 0.2 roughness 0.6 metalness 0 } geometry Box { size 0.15 0.15 0.2 } } ] name "dummy_21" }
+      Solid { translation -0.6 -0.45 1.2 children [ Shape { appearance PBRAppearance { baseColor 0.25 0.7 0.35 roughness 0.6 metalness 0 } geometry Box { size 0.14 0.14 0.18 } } ] name "dummy_22" }
+      Solid { translation -0.6 -0.2 1.62 children [ Shape { appearance PBRAppearance { baseColor 0.2 0.5 0.9 roughness 0.6 metalness 0 } geometry Box { size 0.15 0.15 0.2 } } ] name "dummy_23" }
+      Solid { translation -0.6 -0.2 1.2 children [ Shape { appearance PBRAppearance { baseColor 0.8 0.4 0.8 roughness 0.6 metalness 0 } geometry Box { size 0.14 0.14 0.18 } } ] name "dummy_24" }
+      Solid { translation -0.4 -0.45 1.62 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.8 0.15 roughness 0.6 metalness 0 } geometry Box { size 0.15 0.15 0.2 } } ] name "dummy_25" }
+      Solid { translation -0.4 -0.45 1.2 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.2 0.2 roughness 0.6 metalness 0 } geometry Box { size 0.14 0.14 0.18 } } ] name "dummy_26" }
+      Solid { translation -0.4 -0.2 1.62 children [ Shape { appearance PBRAppearance { baseColor 0.25 0.7 0.35 roughness 0.6 metalness 0 } geometry Box { size 0.15 0.15 0.2 } } ] name "dummy_27" }
+      Solid { translation -0.4 -0.2 1.2 children [ Shape { appearance PBRAppearance { baseColor 0.2 0.5 0.9 roughness 0.6 metalness 0 } geometry Box { size 0.14 0.14 0.18 } } ] name "dummy_28" }
+      Solid { translation 0.4 -0.45 1.62 children [ Shape { appearance PBRAppearance { baseColor 0.8 0.4 0.8 roughness 0.6 metalness 0 } geometry Box { size 0.15 0.15 0.2 } } ] name "dummy_29" }
+      Solid { translation 0.4 -0.45 1.2 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.8 0.15 roughness 0.6 metalness 0 } geometry Box { size 0.14 0.14 0.18 } } ] name "dummy_30" }
+      Solid { translation 0.4 -0.2 1.62 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.2 0.2 roughness 0.6 metalness 0 } geometry Box { size 0.15 0.15 0.2 } } ] name "dummy_31" }
+      Solid { translation 0.4 -0.2 1.2 children [ Shape { appearance PBRAppearance { baseColor 0.25 0.7 0.35 roughness 0.6 metalness 0 } geometry Box { size 0.14 0.14 0.18 } } ] name "dummy_32" }
+      Solid { translation 0.6 -0.45 1.62 children [ Shape { appearance PBRAppearance { baseColor 0.2 0.5 0.9 roughness 0.6 metalness 0 } geometry Box { size 0.15 0.15 0.2 } } ] name "dummy_33" }
+      Solid { translation 0.6 -0.45 1.2 children [ Shape { appearance PBRAppearance { baseColor 0.8 0.4 0.8 roughness 0.6 metalness 0 } geometry Box { size 0.14 0.14 0.18 } } ] name "dummy_34" }
+      Solid { translation 0.6 -0.2 1.62 children [ Shape { appearance PBRAppearance { baseColor 0.95 0.8 0.15 roughness 0.6 metalness 0 } geometry Box { size 0.15 0.15 0.2 } } ] name "dummy_35" }
+      Solid { translation 0.6 -0.2 1.2 children [ Shape { appearance PBRAppearance { baseColor 0.9 0.2 0.2 roughness 0.6 metalness 0 } geometry Box { size 0.14 0.14 0.18 } } ] name "dummy_36" }
+      Solid { translation -0.62 -0.71 0.8 children [ Shape { appearance PBRAppearance { baseColor 0.06 0.06 0.07 roughness 0.9 metalness 0 } geometry Box { size 0.22 0.03 0.3 } } ] name "keypad_37" }
+      Solid { translation -0.62 -0.728 0.88 children [ Shape { appearance PBRAppearance { baseColor 0 0.1 0 roughness 0.3 metalness 0 emissiveColor 0 0.7 0.2 } geometry Box { size 0.16 0.005 0.06 } } ] name "screen_38" }
+      Solid { translation -0.69 -0.73 0.82 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.6 0.6 roughness 0.4 metalness 0.5 } geometry Box { size 0.035 0.006 0.035 } } ] name "key_39" }
+      Solid { translation -0.69 -0.73 0.76 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.6 0.6 roughness 0.4 metalness 0.5 } geometry Box { size 0.035 0.006 0.035 } } ] name "key_40" }
+      Solid { translation -0.69 -0.73 0.7 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.6 0.6 roughness 0.4 metalness 0.5 } geometry Box { size 0.035 0.006 0.035 } } ] name "key_41" }
+      Solid { translation -0.62 -0.73 0.82 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.6 0.6 roughness 0.4 metalness 0.5 } geometry Box { size 0.035 0.006 0.035 } } ] name "key_42" }
+      Solid { translation -0.62 -0.73 0.76 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.6 0.6 roughness 0.4 metalness 0.5 } geometry Box { size 0.035 0.006 0.035 } } ] name "key_43" }
+      Solid { translation -0.62 -0.73 0.7 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.6 0.6 roughness 0.4 metalness 0.5 } geometry Box { size 0.035 0.006 0.035 } } ] name "key_44" }
+      Solid { translation -0.55 -0.73 0.82 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.6 0.6 roughness 0.4 metalness 0.5 } geometry Box { size 0.035 0.006 0.035 } } ] name "key_45" }
+      Solid { translation -0.55 -0.73 0.76 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.6 0.6 roughness 0.4 metalness 0.5 } geometry Box { size 0.035 0.006 0.035 } } ] name "key_46" }
+      Solid { translation -0.55 -0.73 0.7 children [ Shape { appearance PBRAppearance { baseColor 0.6 0.6 0.6 roughness 0.4 metalness 0.5 } geometry Box { size 0.035 0.006 0.035 } } ] name "key_47" }
+      Solid { translation -0.174208 -0.351992 0.934158 rotation 1 0 0 3.14159 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.0230994 height 0.0916847 } } ] name "stalactite_0" }
+      Solid { translation -0.2861 -0.0684885 0.913282 rotation 1 0 0 3.14159 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.036009 height 0.133436 } } ] name "stalactite_1" }
+      Solid { translation 0.175007 -0.239168 0.928533 rotation 1 0 0 3.14159 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.0255337 height 0.102934 } } ] name "stalactite_2" }
+      Solid { translation -0.216041 -0.349126 0.941424 rotation 1 0 0 3.14159 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.0385495 height 0.077152 } } ] name "stalactite_3" }
+      Solid { translation 0.217087 0.31632 0.917982 rotation 1 0 0 3.14159 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.0238687 height 0.124036 } } ] name "stalactite_4" }
+      Solid { translation -0.125499 0.145627 0.920724 rotation 1 0 0 3.14159 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.037093 height 0.118552 } } ] name "stalactite_5" }
+      Solid { translation 0.250833 -0.367618 0.925766 rotation 1 0 0 3.14159 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.033434 height 0.108468 } } ] name "stalactite_6" }
+      Solid { translation -0.37 -0.324056 0.04 rotation 0 0 1 2.80377 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Box { size 0.100357 0.117779 0.0736794 } } ] name "rock_48" }
+      Solid { translation -0.37 0.37254 0.04 rotation 0 0 1 1.7171 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Box { size 0.121929 0.154764 0.0650123 } } ] name "rock_49" }
+      Solid { translation -0.37 -0.0481459 0.04 rotation 0 0 1 1.79674 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Box { size 0.122939 0.184804 0.0754186 } } ] name "rock_50" }
+      Solid { translation 0.37 0.290703 0.04 rotation 0 0 1 0.129715 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Box { size 0.0958626 0.116132 0.0652556 } } ] name "rock_51" }
+      Solid { translation 0.37 0.0544285 0.04 rotation 0 0 1 1.41372 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Box { size 0.0727793 0.162635 0.0640217 } } ] name "rock_52" }
+      Solid { translation 0.37 -0.0491245 0.04 rotation 0 0 1 0.608012 children [ Shape { appearance PBRAppearance { baseColor 0.3 0.27 0.24 roughness 1 metalness 0 } geometry Box { size 0.0905706 0.199728 0.0597787 } } ] name "rock_53" }
+      PointLight { attenuation 0 0 2 intensity 0.6 location 0 -0.1 0.9 color 1 0.85 0.6 radius 2 castShadows FALSE }
+      Solid { translation 0 -0.335 0.002 children [ Shape { appearance PBRAppearance { baseColor 0.55 0.56 0.6 roughness 0.4 metalness 0.6 } geometry Box { size 0.82 0.05 0.004 } } ] name "plate_frame_f_54" }
+      Solid { translation 0 0.435 0.002 children [ Shape { appearance PBRAppearance { baseColor 0.55 0.56 0.6 roughness 0.4 metalness 0.6 } geometry Box { size 0.82 0.05 0.004 } } ] name "plate_frame_b_55" }
+      Solid { translation -0.385 0.05 0.002 children [ Shape { appearance PBRAppearance { baseColor 0.55 0.56 0.6 roughness 0.4 metalness 0.6 } geometry Box { size 0.05 0.82 0.004 } } ] name "plate_frame_s_56" }
+      Solid { translation 0.385 0.05 0.002 children [ Shape { appearance PBRAppearance { baseColor 0.55 0.56 0.6 roughness 0.4 metalness 0.6 } geometry Box { size 0.05 0.82 0.004 } } ] name "plate_frame_s_57" }
+      TouchSensor { translation 0 0.05 0.0 name "pressure_plate" type "bumper"
+  children [ Shape { appearance PBRAppearance { baseColor 0.45 0.47 0.5 roughness 0.35 metalness 0.8 } geometry Box { size 0.7 0.7 0.014 } } ]
+  boundingObject Transform { translation 0 0 0.007 children [ Box { size 0.7 0.7 0.014 } ] } }
+      Solid { translation 0 0.585 0.78 children [ Shape { appearance PBRAppearance { baseColor 1 1 1 roughness 0.5 metalness 0 emissiveColor 1 1 1 } geometry Box { size 0.3 0.01 0.34 } } ] name "dock_beacon" }
+      LED { translation 0 0.595 0.55 children [ Shape { appearance PBRAppearance { baseColor 0.1 0.1 0.1 emissiveColor 0 0 0 } geometry Box { size 0.16 0.01 0.05 } } ] name "plate_lamp" color [ 1 0 0, 0 1 0 ] gradual FALSE }
+    ]
+  }
+}

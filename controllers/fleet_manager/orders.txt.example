@@ -1,0 +1,3 @@
+# Batch orders: rename this file to orders.txt and the fleet manager queues them at start-up.
+# Letters A-H separated by spaces or newlines (a machine may appear more than once).
+A H D A F

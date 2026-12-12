@@ -1,0 +1,541 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/adept/pioneer3/protos/Pioneer3at.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/WoodenBox.proto"
+EXTERNPROTO "../protos/VendingMachine.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/MattePaint.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/appearances/protos/Parquetry.proto"
+
+WorldInfo {
+  info [
+    "Multi-robot warehouse simulation"
+    "Drive-in vending machines A-H: cave bay + pressure plate + overhead hatch"
+  ]
+  title "Warehouse"
+  basicTimeStep 16
+  contactProperties [
+    ContactProperties {
+      coulombFriction [
+        0.6
+      ]
+    }
+  ]
+}
+Viewpoint {
+  orientation -0.3249561835154928 0.2892879681725831 0.900397662294624 1.725053377048529
+  position 1.55463922861362 -14.302295611818147 10.023204704367002
+  follow "Pioneer3at"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 12 9
+  floorTileSize 1 1
+  floorAppearance Parquetry {
+    type "light strip"
+  }
+  wallThickness 0.05
+  wallHeight 0.6
+}
+PointLight {
+  attenuation 0 0 1
+  intensity 4
+  location -4 -2 3
+  radius 8
+}
+PointLight {
+  attenuation 0 0 1
+  intensity 4
+  location 4 2 3
+  radius 8
+}
+
+# VENDING MACHINES A-H
+DEF SHELF_A VendingMachine {
+  translation -4.5 2.9 0
+  rotation 0 0 1 0
+  name "shelf_A"
+  customData "A"
+  signColor 1 0 0
+  signGlow 1 0 0
+}
+DEF SHELF_B VendingMachine {
+  translation -1.5 2.9 0
+  rotation 0 0 1 0
+  name "shelf_B"
+  customData "B"
+  signColor 1 0.5 0
+  signGlow 1 0.5 0
+}
+DEF SHELF_C VendingMachine {
+  translation 1.5 2.9 0
+  rotation 0 0 1 0
+  name "shelf_C"
+  customData "C"
+  signColor 1 1 0
+  signGlow 1 1 0
+}
+DEF SHELF_D VendingMachine {
+  translation 4.5 2.9 0
+  rotation 0 0 1 0
+  name "shelf_D"
+  customData "D"
+  signColor 0 1 0
+  signGlow 0 1 0
+}
+DEF SHELF_E VendingMachine {
+  translation -4.5 -2.9 0
+  rotation 0 0 1 3.14159
+  name "shelf_E"
+  customData "E"
+  signColor 0 1 1
+  signGlow 0 1 1
+}
+DEF SHELF_F VendingMachine {
+  translation -1.5 -2.9 0
+  rotation 0 0 1 3.14159
+  name "shelf_F"
+  customData "F"
+  signColor 0 0 1
+  signGlow 0 0 1
+}
+DEF SHELF_G VendingMachine {
+  translation 1.5 -2.9 0
+  rotation 0 0 1 3.14159
+  name "shelf_G"
+  customData "G"
+  signColor 0.6 0 1
+  signGlow 0.6 0 1
+}
+DEF SHELF_H VendingMachine {
+  translation 4.5 -2.9 0
+  rotation 0 0 1 3.14159
+  name "shelf_H"
+  customData "H"
+  signColor 1 0 1
+  signGlow 1 0 1
+}
+
+# PRODUCT BOXES (rest on the hatch inside each machine)
+DEF BOX_A WoodenBox {
+  translation -4.5 2.95 1.15
+  name "box_A"
+  size 0.3 0.3 0.3
+}
+DEF BOX_B WoodenBox {
+  translation -1.5 2.95 1.15
+  name "box_B"
+  size 0.3 0.3 0.3
+}
+DEF BOX_C WoodenBox {
+  translation 1.5 2.95 1.15
+  name "box_C"
+  size 0.3 0.3 0.3
+}
+DEF BOX_D WoodenBox {
+  translation 4.5 2.95 1.15
+  name "box_D"
+  size 0.3 0.3 0.3
+}
+DEF BOX_E WoodenBox {
+  translation -4.5 -2.95 1.15
+  name "box_E"
+  size 0.3 0.3 0.3
+}
+DEF BOX_F WoodenBox {
+  translation -1.5 -2.95 1.15
+  name "box_F"
+  size 0.3 0.3 0.3
+}
+DEF BOX_G WoodenBox {
+  translation 1.5 -2.95 1.15
+  name "box_G"
+  size 0.3 0.3 0.3
+}
+DEF BOX_H WoodenBox {
+  translation 4.5 -2.95 1.15
+  name "box_H"
+  size 0.3 0.3 0.3
+}
+
+# ============================================================
+# OCCUPANCY GRID OVERLAY - visualizes the exact A* planning grid
+# (warehouse_map.py: GRID_SIZE=0.3m). Select GRID_OVERLAY in the scene
+# tree and toggle its visibility (or delete the node) if it's too busy.
+# ============================================================
+
+DEF GRID_OVERLAY Solid {
+  translation 0 0 0.003
+  children [
+    Shape {
+      appearance Appearance {
+        material Material {
+          emissiveColor 0.55 0.55 0.6
+          diffuseColor 0 0 0
+        }
+      }
+      geometry IndexedLineSet {
+        coord Coordinate {
+          point [ -5.50 -4.00 0.000, -5.50 4.00 0.000, -5.20 -4.00 0.000, -5.20 4.00 0.000, -4.90 -4.00 0.000, -4.90 4.00 0.000, -4.60 -4.00 0.000, -4.60 4.00 0.000, -4.30 -4.00 0.000, -4.30 4.00 0.000, -4.00 -4.00 0.000, -4.00 4.00 0.000, -3.70 -4.00 0.000, -3.70 4.00 0.000, -3.40 -4.00 0.000, -3.40 4.00 0.000, -3.10 -4.00 0.000, -3.10 4.00 0.000, -2.80 -4.00 0.000, -2.80 4.00 0.000, -2.50 -4.00 0.000, -2.50 4.00 0.000, -2.20 -4.00 0.000, -2.20 4.00 0.000, -1.90 -4.00 0.000, -1.90 4.00 0.000, -1.60 -4.00 0.000, -1.60 4.00 0.000, -1.30 -4.00 0.000, -1.30 4.00 0.000, -1.00 -4.00 0.000, -1.00 4.00 0.000, -0.70 -4.00 0.000, -0.70 4.00 0.000, -0.40 -4.00 0.000, -0.40 4.00 0.000, -0.10 -4.00 0.000, -0.10 4.00 0.000, 0.20 -4.00 0.000, 0.20 4.00 0.000, 0.50 -4.00 0.000, 0.50 4.00 0.000, 0.80 -4.00 0.000, 0.80 4.00 0.000, 1.10 -4.00 0.000, 1.10 4.00 0.000, 1.40 -4.00 0.000, 1.40 4.00 0.000, 1.70 -4.00 0.000, 1.70 4.00 0.000, 2.00 -4.00 0.000, 2.00 4.00 0.000, 2.30 -4.00 0.000, 2.30 4.00 0.000, 2.60 -4.00 0.000, 2.60 4.00 0.000, 2.90 -4.00 0.000, 2.90 4.00 0.000, 3.20 -4.00 0.000, 3.20 4.00 0.000, 3.50 -4.00 0.000, 3.50 4.00 0.000, 3.80 -4.00 0.000, 3.80 4.00 0.000, 4.10 -4.00 0.000, 4.10 4.00 0.000, 4.40 -4.00 0.000, 4.40 4.00 0.000, 4.70 -4.00 0.000, 4.70 4.00 0.000, 5.00 -4.00 0.000, 5.00 4.00 0.000, 5.30 -4.00 0.000, 5.30 4.00 0.000, 5.60 -4.00 0.000, 5.60 4.00 0.000, -5.50 -4.00 0.000, 5.50 -4.00 0.000, -5.50 -3.70 0.000, 5.50 -3.70 0.000, -5.50 -3.40 0.000, 5.50 -3.40 0.000, -5.50 -3.10 0.000, 5.50 -3.10 0.000, -5.50 -2.80 0.000, 5.50 -2.80 0.000, -5.50 -2.50 0.000, 5.50 -2.50 0.000, -5.50 -2.20 0.000, 5.50 -2.20 0.000, -5.50 -1.90 0.000, 5.50 -1.90 0.000, -5.50 -1.60 0.000, 5.50 -1.60 0.000, -5.50 -1.30 0.000, 5.50 -1.30 0.000, -5.50 -1.00 0.000, 5.50 -1.00 0.000, -5.50 -0.70 0.000, 5.50 -0.70 0.000, -5.50 -0.40 0.000, 5.50 -0.40 0.000, -5.50 -0.10 0.000, 5.50 -0.10 0.000, -5.50 0.20 0.000, 5.50 0.20 0.000, -5.50 0.50 0.000, 5.50 0.50 0.000, -5.50 0.80 0.000, 5.50 0.80 0.000, -5.50 1.10 0.000, 5.50 1.10 0.000, -5.50 1.40 0.000, 5.50 1.40 0.000, -5.50 1.70 0.000, 5.50 1.70 0.000, -5.50 2.00 0.000, 5.50 2.00 0.000, -5.50 2.30 0.000, 5.50 2.30 0.000, -5.50 2.60 0.000, 5.50 2.60 0.000, -5.50 2.90 0.000, 5.50 2.90 0.000, -5.50 3.20 0.000, 5.50 3.20 0.000, -5.50 3.50 0.000, 5.50 3.50 0.000, -5.50 3.80 0.000, 5.50 3.80 0.000, -5.50 4.10 0.000, 5.50 4.10 0.000, ]
+        }
+        coordIndex [ 0 1 -1 2 3 -1 4 5 -1 6 7 -1 8 9 -1 10 11 -1 12 13 -1 14 15 -1 16 17 -1 18 19 -1 20 21 -1 22 23 -1 24 25 -1 26 27 -1 28 29 -1 30 31 -1 32 33 -1 34 35 -1 36 37 -1 38 39 -1 40 41 -1 42 43 -1 44 45 -1 46 47 -1 48 49 -1 50 51 -1 52 53 -1 54 55 -1 56 57 -1 58 59 -1 60 61 -1 62 63 -1 64 65 -1 66 67 -1 68 69 -1 70 71 -1 72 73 -1 74 75 -1 76 77 -1 78 79 -1 80 81 -1 82 83 -1 84 85 -1 86 87 -1 88 89 -1 90 91 -1 92 93 -1 94 95 -1 96 97 -1 98 99 -1 100 101 -1 102 103 -1 104 105 -1 106 107 -1 108 109 -1 110 111 -1 112 113 -1 114 115 -1 116 117 -1 118 119 -1 120 121 -1 122 123 -1 124 125 -1 126 127 -1 128 129 -1 130 131 -1 ]
+      }
+    }
+  ]
+  name "grid_overlay"
+}
+
+# ============================================================
+# ROBOT PARKING SQUARES - marks exactly where the robot should stop
+# and face each shelf's marker (matches shelf_approach_point() in
+# warehouse_map.py).
+# ============================================================
+
+DEF PARK_A Solid {
+  translation -4.50 1.30 0.0015
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.95 0.95
+        roughness 0.6
+        metalness 0
+        emissiveColor 0.15 0.15 0.15
+      }
+      geometry Box {
+        size 0.5 0.5 0.002
+      }
+    }
+  ]
+  name "park_A"
+}
+DEF PARK_B Solid {
+  translation -1.50 1.30 0.0015
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.95 0.95
+        roughness 0.6
+        metalness 0
+        emissiveColor 0.15 0.15 0.15
+      }
+      geometry Box {
+        size 0.5 0.5 0.002
+      }
+    }
+  ]
+  name "park_B"
+}
+DEF PARK_C Solid {
+  translation 1.50 1.30 0.0015
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.95 0.95
+        roughness 0.6
+        metalness 0
+        emissiveColor 0.15 0.15 0.15
+      }
+      geometry Box {
+        size 0.5 0.5 0.002
+      }
+    }
+  ]
+  name "park_C"
+}
+DEF PARK_D Solid {
+  translation 4.50 1.30 0.0015
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.95 0.95
+        roughness 0.6
+        metalness 0
+        emissiveColor 0.15 0.15 0.15
+      }
+      geometry Box {
+        size 0.5 0.5 0.002
+      }
+    }
+  ]
+  name "park_D"
+}
+DEF PARK_E Solid {
+  translation -4.50 -1.30 0.0015
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.95 0.95
+        roughness 0.6
+        metalness 0
+        emissiveColor 0.15 0.15 0.15
+      }
+      geometry Box {
+        size 0.5 0.5 0.002
+      }
+    }
+  ]
+  name "park_E"
+}
+DEF PARK_F Solid {
+  translation -1.50 -1.30 0.0015
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.95 0.95
+        roughness 0.6
+        metalness 0
+        emissiveColor 0.15 0.15 0.15
+      }
+      geometry Box {
+        size 0.5 0.5 0.002
+      }
+    }
+  ]
+  name "park_F"
+}
+DEF PARK_G Solid {
+  translation 1.50 -1.30 0.0015
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.95 0.95
+        roughness 0.6
+        metalness 0
+        emissiveColor 0.15 0.15 0.15
+      }
+      geometry Box {
+        size 0.5 0.5 0.002
+      }
+    }
+  ]
+  name "park_G"
+}
+DEF PARK_H Solid {
+  translation 4.50 -1.30 0.0015
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.95 0.95
+        roughness 0.6
+        metalness 0
+        emissiveColor 0.15 0.15 0.15
+      }
+      geometry Box {
+        size 0.5 0.5 0.002
+      }
+    }
+  ]
+  name "park_H"
+}
+
+# ============================================================
+# PACKING / DELIVERY ZONE
+# ============================================================
+
+DEF PACKING_ZONE Solid {
+  translation 5.3 0 0.001
+  children [
+    Shape {
+      appearance MattePaint {
+        baseColor 0.9 0.75 0.1
+      }
+      geometry Box {
+        size 1 3 0.002
+      }
+    }
+  ]
+  name "packing_zone_marker"
+}
+
+# ============================================================
+# ROBOT START / CHARGING ZONE (robot0)
+# ============================================================
+
+DEF START_ZONE Solid {
+  translation -5.0 0 0.001
+  children [
+    Shape {
+      appearance MattePaint {
+        baseColor 0.1 0.7 0.3
+      }
+      geometry Box {
+        size 1.0 1.5 0.002
+      }
+    }
+  ]
+  name "start_zone_robot0"
+}
+
+# ============================================================
+# PRODUCT BOXES - one per shelf, sitting on the shelf top near the
+# aisle-facing edge. DEF'd BOX_<letter> so fleet_manager.py (Supervisor)
+# can look each one up by name and move it during pickup/delivery.
+# ============================================================
+
+
+# ============================================================
+# ROBOTS
+# ============================================================
+
+DEF ROBOT0 Pioneer3at {
+  hidden position_0_0 7.622576361456378e-13
+  hidden position_0_1 4.3410997096004064e-13
+  hidden position_0_2 6.299545844276997e-13
+  hidden position_0_3 -1.4778076442853036e-12
+  hidden rotation_5 0.5773516025751605 -0.5773476025779131 -0.5773516024065667 2.0944050001685923
+  hidden rotation_6 0.5773516025754765 -0.5773476025782296 -0.5773516024059343 2.094405000169542
+  hidden rotation_7 0.5773516025752685 -0.5773476025780216 -0.57735160240635 2.094405000168918
+  hidden rotation_8 0.5773516025772978 -0.5773476025800505 -0.577351602402292 2.0944050001750036
+  translation -4.500000086603129 -6.85863789944531e-10 -0.001194465568268438
+  rotation -0.023509237987059707 0.9997236195739545 1.3972074373436012e-05 2.4506238678490707e-05
+  name "robot0"
+  controller "warehouse_robot"
+  extensionSlot [
+    InertialUnit {
+      name "imu"
+    }
+    GPS {
+    }
+    Emitter {
+      channel 1
+    }
+    Receiver {
+      channel 2
+    }
+    Emitter {
+      name "rfid_tag"
+      channel 20
+      range 1.2
+    }
+    Receiver {
+      name "shelf_handshake"
+      channel 21
+    }
+    Pose {
+      translation 0.25 0 0.79
+      rotation -0.577350 0.577352 0.577350 2.094399
+      children [
+        Camera {
+          name "camera"
+          fieldOfView 1.4
+          width 128
+          height 128
+        }
+      ]
+    }
+  ]
+}
+DEF ROBOT1 Pioneer3at {
+  hidden position_0_0 -1.973611962821453e-09
+  hidden position_0_1 -2.0103180209136243e-09
+  hidden position_0_2 2.6019109055334707e-09
+  hidden position_0_3 2.5652044161389637e-09
+  hidden rotation_4 0.5773516028987875 -0.5773476029015351 -0.57735160175932 2.09440500113946
+  hidden rotation_5 0.5773516029058516 -0.5773476029085991 -0.5773516017451916 2.094405001160652
+  hidden rotation_6 0.5773516020182188 -0.5773476020209811 -0.5773516035204362 2.094404998497793
+  hidden rotation_7 0.577351602025283 -0.5773476020280454 -0.577351603506308 2.0944049985189856
+  translation -5.2 0.9 0.11
+  rotation -0.023509237980757887 0.9997236195765942 1.3792660793782013e-05 2.450623867842318e-05
+  name "robot1"
+  controller "warehouse_robot"
+  extensionSlot [
+    InertialUnit {
+      name "imu"
+    }
+    GPS {
+    }
+    Emitter {
+      channel 1
+    }
+    Receiver {
+      channel 2
+    }
+    Emitter {
+      name "rfid_tag"
+      channel 20
+      range 1.2
+    }
+    Receiver {
+      name "shelf_handshake"
+      channel 21
+    }
+    Pose {
+      translation 0.25 0 0.79
+      rotation -0.577350 0.577352 0.577350 2.094399
+      children [
+        Camera {
+          name "camera"
+          fieldOfView 1.4
+          width 128
+          height 128
+        }
+      ]
+    }
+  ]
+}
+DEF ROBOT2 Pioneer3at {
+  hidden position_0_0 -1.9736120547735187e-09
+  hidden position_0_1 -2.0103176219313276e-09
+  hidden position_0_2 2.601910457631911e-09
+  hidden position_0_3 2.5652041944203937e-09
+  hidden rotation_4 0.5773516028987875 -0.5773476029015351 -0.57735160175932 2.09440500113946
+  hidden rotation_5 0.5773516029058516 -0.5773476029085989 -0.5773516017451916 2.094405001160652
+  hidden rotation_6 0.5773516020182189 -0.5773476020209812 -0.5773516035204361 2.0944049984977933
+  hidden rotation_7 0.5773516020252831 -0.5773476020280454 -0.5773516035063079 2.0944049985189856
+  translation -5.2 -0.9 0.11
+  rotation -0.0235092379827181 0.9997236195765486 1.3792607196777764e-05 2.450623867842076e-05
+  name "robot2"
+  controller "warehouse_robot"
+  extensionSlot [
+    InertialUnit {
+      name "imu"
+    }
+    GPS {
+    }
+    Emitter {
+      channel 1
+    }
+    Receiver {
+      channel 2
+    }
+    Emitter {
+      name "rfid_tag"
+      channel 20
+      range 1.2
+    }
+    Receiver {
+      name "shelf_handshake"
+      channel 21
+    }
+    Pose {
+      translation 0.25 0 0.79
+      rotation -0.577350 0.577352 0.577350 2.094399
+      children [
+        Camera {
+          name "camera"
+          fieldOfView 1.4
+          width 128
+          height 128
+        }
+      ]
+    }
+  ]
+}
+DEF FLEET_MANAGER Robot {
+  children [
+    Emitter {
+      channel 2
+    }
+    Receiver {
+      channel 1
+    }
+  ]
+  name "fleet_manager"
+  controller "fleet_manager"
+  supervisor TRUE
+}
